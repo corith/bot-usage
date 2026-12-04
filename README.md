@@ -4,18 +4,18 @@
 
 # BotUsage
 
-Codex, Claude Code, and Grok Build usage, one click from your Mac's menu bar.
+Codex, Claude Code, Grok Build, and Google Antigravity usage, one click from your Mac's menu bar.
 
-BotUsage shows available quota windows and local token activity by model for each provider, plus Codex's official daily totals. Choose a provider tab or open Combined to see all three together. It stays out of the Dock, refreshes while it runs, and offers five themes: macOS, Osaka Jade, Codex, Claude, and Ox Blood.
+BotUsage shows available quota windows and local token activity by model for each provider, plus Codex's official daily totals. Choose a provider tab or open Combined to see all four together. It stays out of the Dock, refreshes while it runs, and offers five themes: macOS, Osaka Jade, Codex, Claude, and Ox Blood.
 
 **[Download the latest release](https://github.com/corith/bot-usage/releases/latest)** · **[Release notes](https://github.com/corith/bot-usage/releases)** · **[Report an issue](https://github.com/corith/bot-usage/issues)**
 
-**Version 0.3.0 (build 12)** speeds up Codex history refreshes, fixes false incomplete-history warnings from large conversations, and clarifies local activity.
+**Version 0.4.0 (build 13)** adds Google Antigravity activity, optional Google plan limits, and a refreshed app icon.
 
 ## Requirements
 
 - **macOS 14 Sonoma or later**, on Apple silicon or Intel. One universal download supports both.
-- Install and sign in to the providers you want to view: **Codex Desktop or the Codex CLI**, **Claude Code**, and/or **Grok Build**. You do not need all three installed.
+- Install and sign in to the providers you want to view: **Codex Desktop or the Codex CLI**, **Claude Code**, **Grok Build**, or **Google Antigravity**. Google plan limits require the signed-in Antigravity CLI (`agy`).
 
 ## Install
 
@@ -24,8 +24,6 @@ BotUsage shows available quota windows and local token activity by model for eac
 3. Open the app. Use the bot icon in the menu bar to view your usage.
 
 ### First launch
-
-Version 0.3.0 is **Developer ID signed and notarized by Apple**, with its notarization ticket attached to the app.
 
 macOS may ask you to confirm that you want to open an app downloaded from the internet. Choose **Open** to continue. See [Apple's guidance on opening downloaded apps](https://support.apple.com/102445).
 
@@ -56,7 +54,7 @@ BotUsage uses each installed provider's existing sign-in to request allowance da
 
 ## Make it yours
 
-Choose a theme from the panel's dropdown or **Settings → Theme**. The new **Claude** theme uses orange accents with cream surfaces in Light Mode and warm dark surfaces in Dark Mode, following your Mac's appearance automatically. **macOS** also follows system appearance; **Osaka Jade**, **Codex**, and **Ox Blood** stay dark. Osaka Jade and Ox Blood are the new names for Omarchy and Demon; saved theme choices carry forward. Use **Settings → Status Bar %** to select Codex, Claude Weekly, Claude 5h, or Grok Build independently of the open tab. Enable **Open at Login** in Settings to start BotUsage when you sign in to your Mac; keep the app in Applications first.
+Choose a theme from the panel's dropdown or **Settings → Theme**. The new **Claude** theme uses orange accents with cream surfaces in Light Mode and warm dark surfaces in Dark Mode, following your Mac's appearance automatically. **macOS** also follows system appearance; **Osaka Jade**, **Codex**, and **Ox Blood** stay dark. Osaka Jade and Ox Blood are the new names for Omarchy and Demon; saved theme choices carry forward. Use **Settings → Status Bar %** to select Codex, Claude Weekly, Claude 5h, Grok Build, Google Weekly, or Google 5h independently of the open tab. Enable **Open at Login** in Settings to start BotUsage when you sign in to your Mac; keep the app in Applications first.
 
 The panel fits the available screen height while its metrics scroll. Click the centered **cmd Q** footer button or press **Command-Q** while the app is active to quit.
 
