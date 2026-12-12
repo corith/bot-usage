@@ -6,11 +6,11 @@
 
 Codex, Claude Code, Grok Build, and Google Antigravity usage, one click from your Mac's menu bar.
 
-BotUsage shows available quota windows and local token activity by model for each provider, plus Codex's official daily totals. Choose a provider tab or open Combined to see all four together. It stays out of the Dock, refreshes while it runs, and offers five themes: macOS, Osaka Jade, Codex, Claude, and Ox Blood.
+BotUsage shows available quota windows and local token activity by model for each provider, plus Codex's official daily totals. It opens to **Combined** so you can check your providers at a glance. Click a provider’s name for details. BotUsage stays out of the Dock and refreshes while it runs.
 
 **[Download the latest release](https://github.com/corith/bot-usage/releases/latest)** · **[Release notes](https://github.com/corith/bot-usage/releases)** · **[Report an issue](https://github.com/corith/bot-usage/issues)**
 
-**Version 0.4.0 (build 13)** adds Google Antigravity activity, optional Google plan limits, and a refreshed app icon.
+**Version 0.5.0 (build 14)** lets you hide unused providers, pin an allowance to the menu bar, and navigate the redesigned dashboard with keyboard shortcuts.
 
 ## Requirements
 
@@ -21,7 +21,7 @@ BotUsage shows available quota windows and local token activity by model for eac
 
 1. Download the latest universal ZIP from **[Releases](https://github.com/corith/bot-usage/releases/latest)**.
 2. Unzip the download and move **BotUsage.app** to **Applications**.
-3. Open the app. Use the bot icon in the menu bar to view your usage.
+3. Open the app. Click the bot icon in the menu bar to view your usage.
 
 ### First launch
 
@@ -43,10 +43,11 @@ Updates use Sparkle and this public repository. **No GitHub account or access to
 
 ## Reading your usage
 
-- **Quota windows** show each provider's available allowance and reset times, including model-specific Claude weekly limits when reported. Hover for details.
+- **Quota windows** show five-hour limits before weekly limits within each model group. Hover over a meter for exact percentages and reset times, including Claude model limits that share a weekly reset.
 - **Official daily totals** come from your signed-in Codex account, when available.
 - **Local raw activity** comes from provider session history on this Mac. It shows recent activity, model breakdowns, and each provider's most-used identified model, so it can differ from account-wide totals. Unattributed activity remains in the totals.
-- **Combined** keeps allowances separate and estimates total local tokens over the last seven calendar days and rolling last hour. Missing or incomplete histories are labeled; provider percentages and billing costs are not added together.
+- **Combined** keeps each provider’s allowances separate. Click **Resets in** to switch the column to **% left**, or click again to return to countdowns. BotUsage remembers your choice.
+- Expand **Agents** for estimated token totals across enabled providers over the last seven calendar days and the last hour. BotUsage flags missing or incomplete histories.
 
 Raw tokens are input plus output, including cached input. Repeated use of conversation context counts again. **Fresh** tokens exclude cached input. Local token counts are diagnostic activity totals, not a bill or a measure of remaining subscription allowance. Missing or unreadable history can produce incomplete totals; BotUsage displays a warning when it detects this.
 
@@ -54,13 +55,23 @@ BotUsage uses each installed provider's existing sign-in to request allowance da
 
 ## Make it yours
 
-Choose a theme from the panel's dropdown or **Settings → Theme**. The new **Claude** theme uses orange accents with cream surfaces in Light Mode and warm dark surfaces in Dark Mode, following your Mac's appearance automatically. **macOS** also follows system appearance; **Osaka Jade**, **Codex**, and **Ox Blood** stay dark. Osaka Jade and Ox Blood are the new names for Omarchy and Demon; saved theme choices carry forward. Use **Settings → Status Bar %** to select Codex, Claude Weekly, Claude 5h, Grok Build, Google Weekly, or Google 5h independently of the open tab. Enable **Open at Login** in Settings to start BotUsage when you sign in to your Mac; keep the app in Applications first.
+- **Starting tab.** Choose a provider under **Settings → Open to** or keep **Default (Combined)**. Switching tabs leaves this preference unchanged.
+- **Providers.** Uncheck services you don’t use in Settings. Hidden providers stop refreshing and disappear from tabs, totals and coverage warnings. At least one stays enabled.
+- **Menu bar.** Right-click a supported meter and choose **Show in Menu Bar**. A star marks the selected allowance. **Settings → Status Bar %** offers Codex Weekly, Codex 5h when available, Claude Weekly, Claude 5h, Grok Build, Google Weekly and Google 5h. Enable **Use provider icon in menu bar** to replace the robot with the selected provider’s icon.
+- **Theme.** Choose a theme from the panel or **Settings → Theme**. **macOS** and **Claude** follow system appearance. **Osaka Jade**, **Codex** and **Ox Blood** stay dark.
+- **Open at Login.** Move BotUsage to Applications and enable this setting to start the app when you sign in.
+
+## Keyboard shortcuts
+
+With the panel open, press **⌘1** for Codex, **⌘2** for Claude, **⌘3** for Grok, **⌘4** for Google or **⌘5** for Combined. Hiding a provider disables its shortcut and keeps the other numbers in place. **⌘R** refreshes the current tab, including all enabled providers on Combined.
 
 The panel fits the available screen height while its metrics scroll. Click the centered **cmd Q** footer button or press **Command-Q** while the app is active to quit.
 
-Data normally refreshes every five minutes. Opening the panel attempts a Claude refresh, with a one-minute cooldown after success and longer retry delays after failures. Claude keeps account-matched last-known readings with their original age; verified model limits survive temporary failures, and newer readings saved by another Claude session are picked up automatically. A passed reset is labeled. Codex and Grok also retain prior limits after temporary failures, with freshness and reset rules preventing stale percentages from appearing in the menu bar.
+## Refreshing usage
 
-Use the refresh button to check the selected tab, or all providers from Combined. If allowance data is unavailable, update and sign in to the relevant provider, then refresh. Settings can remove the previous Claude status-line connection if you used an earlier preview; it is no longer required.
+Enabled providers normally refresh every five minutes. When Claude is enabled, opening the panel attempts a refresh, with a one-minute cooldown after success and longer delays after failures. Claude keeps account-matched readings with their original age and picks up newer readings from other Claude sessions. Codex and Grok retain prior limits after temporary failures and hide stale percentages in the menu bar.
+
+Use the refresh button to check the selected tab or all enabled providers from Combined. If allowance data is unavailable, update and sign in to the relevant provider, then refresh. You can remove the old Claude status-line connection in Settings if you used an earlier preview.
 
 ## Support
 
