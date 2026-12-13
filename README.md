@@ -10,7 +10,7 @@ BotUsage shows available quota windows and local token activity by model for eac
 
 **[Download the latest release](https://github.com/corith/bot-usage/releases/latest)** · **[Release notes](https://github.com/corith/bot-usage/releases)** · **[Report an issue](https://github.com/corith/bot-usage/issues)**
 
-**Version 0.5.0 (build 14)** lets you hide unused providers, pin an allowance to the menu bar, and navigate the redesigned dashboard with keyboard shortcuts.
+**Version 0.6.0 (build 15)** corrects local token counts, keeps allowance readings consistent across views and reduces repeat work during refreshes.
 
 ## Requirements
 
@@ -43,13 +43,13 @@ Updates use Sparkle and this public repository. **No GitHub account or access to
 
 ## Reading your usage
 
-- **Quota windows** show five-hour limits before weekly limits within each model group. Hover over a meter for exact percentages and reset times, including Claude model limits that share a weekly reset.
-- **Official daily totals** come from your signed-in Codex account, when available.
-- **Local raw activity** comes from provider session history on this Mac. It shows recent activity, model breakdowns, and each provider's most-used identified model, so it can differ from account-wide totals. Unattributed activity remains in the totals.
-- **Combined** keeps each provider’s allowances separate. Click **Resets in** to switch the column to **% left**, or click again to return to countdowns. BotUsage remembers your choice.
-- Expand **Agents** for estimated token totals across enabled providers over the last seven calendar days and the last hour. BotUsage flags missing or incomplete histories.
+- **Quota windows** show five-hour limits before weekly limits within each model group. Hover over a meter for the percentage and reset time. Reset countdowns round up. Balances close to empty or full show **<0.1%** or **>99.9%**.
+- **Official daily totals** come from your signed-in Codex account, even when it reports no timed limits. A missing day is marked unavailable. A partial week shows the number of reported days.
+- **Local raw activity** comes from provider session histories on this Mac. It includes activity by model and the most-used identified model for each provider. Unknown models stay in the total.
+- **Combined** keeps each provider’s allowance separate. Click **Resets in** to switch the column to **% left**. Click again to return to countdowns. BotUsage remembers your choice.
+- Expand **Agents** for totals from enabled histories. Seven days covers today and the previous six local calendar dates. The last hour uses a common cutoff. New events appear when BotUsage next reads the history.
 
-Raw tokens are input plus output, including cached input. Repeated use of conversation context counts again. **Fresh** tokens exclude cached input. Local token counts are diagnostic activity totals, not a bill or a measure of remaining subscription allowance. Missing or unreadable history can produce incomplete totals; BotUsage displays a warning when it detects this.
+Raw tokens are input plus output, including cached input. Repeated use of conversation context counts again. **Fresh** tokens exclude cached reads. Local activity can differ from account-wide usage and subscription limits. The footer shows the history scan time. On Combined, it shows the oldest included scan. BotUsage flags incomplete data and excludes scans from a previous day or more than ten minutes ago.
 
 BotUsage uses each installed provider's existing sign-in to request allowance data and reads local session history. Claude and Grok requests do not send a model prompt or start a coding conversation. It contacts GitHub for update checks and downloads.
 
@@ -69,9 +69,13 @@ The panel fits the available screen height while its metrics scroll. Click the c
 
 ## Refreshing usage
 
-Enabled providers normally refresh every five minutes. When Claude is enabled, opening the panel attempts a refresh, with a one-minute cooldown after success and longer delays after failures. Claude keeps account-matched readings with their original age and picks up newer readings from other Claude sessions. Codex and Grok retain prior limits after temporary failures and hide stale percentages in the menu bar.
+Enabled providers normally refresh about every five minutes, up to two at once. Opening a tab can refresh older data. BotUsage checks local history and plan limits separately. Repeated clicks share work, and failed checks wait longer before trying again.
 
-Use the refresh button to check the selected tab or all enabled providers from Combined. If allowance data is unavailable, update and sign in to the relevant provider, then refresh. You can remove the old Claude status-line connection in Settings if you used an earlier preview.
+The menu bar, Combined and individual tabs hide expired Codex, Grok and Google percentages and readings older than ten minutes. Claude can keep a saved observation for the signed-in account with its original age. **≈** marks a last-known reading in the menu bar.
+
+Use the refresh button to check the selected tab or all enabled providers on Combined. If a Codex or Grok check fails, you can retry with **⌘R** 15 seconds after the last attempt. Claude and Google keep their own cooldowns.
+
+If Google reports an incompatible response, BotUsage pauses automatic quota checks for this session. Update the Antigravity CLI (`agy`) or BotUsage, then press **⌘R** on the Google tab after at least a minute.
 
 ## Support
 
